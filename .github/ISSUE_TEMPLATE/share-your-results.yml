@@ -1,0 +1,118 @@
+name: Share your results
+description: Report the tokens/sec and latency you get running Qwen3Studio (Qwen3-30B-A3B) on your hardware.
+title: "[Result] "
+labels: ["benchmark-result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your numbers! Every result helps map how sparse MoE inference scales across low-VRAM hardware.
+        Fill in as much as you can; the required fields are the minimum needed to compare results.
+
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU model and VRAM
+      placeholder: "e.g. NVIDIA RTX A1000 Laptop GPU, 4 GB"
+    validations:
+      required: true
+
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU
+      placeholder: "e.g. Intel Core i7-13800H (14 cores / 20 threads)"
+    validations:
+      required: true
+
+  - type: input
+    id: ram
+    attributes:
+      label: System RAM
+      placeholder: "e.g. 32 GB DDR5-5200"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "e.g. Windows 11 24H2, Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: input
+    id: llama-cpp-build
+    attributes:
+      label: llama.cpp build
+      description: Build number or commit (from `llama-server --version`) and backend (CUDA, Vulkan, ROCm, Metal, CPU).
+      placeholder: "e.g. b5123 (a1b2c3d), CUDA 12.4"
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Model file and quantization
+      placeholder: "e.g. Qwen3-30B-A3B-Q4_K_M.gguf"
+    validations:
+      required: true
+
+  - type: textarea
+    id: launch-command
+    attributes:
+      label: Exact launch command
+      description: The full command line, including all flags.
+      render: shell
+    validations:
+      required: true
+
+  - type: dropdown
+    id: experts-per-token
+    attributes:
+      label: Experts per token
+      options:
+        - "4"
+        - "6"
+        - "8 (model default)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: draft-model
+    attributes:
+      label: Speculative decoding
+      options:
+        - Without draft model
+        - With draft model (name it in the launch command or notes)
+    validations:
+      required: true
+
+  - type: input
+    id: generation-speed
+    attributes:
+      label: Generation speed (tok/s)
+      placeholder: "e.g. 39.2"
+    validations:
+      required: true
+
+  - type: input
+    id: ttft
+    attributes:
+      label: Time to first token
+      placeholder: "e.g. 850 ms"
+
+  - type: input
+    id: context-length
+    attributes:
+      label: Context length
+      description: Configured context size (`-c`) and, if relevant, the prompt length used for the measurement.
+      placeholder: "e.g. 8192 (prompt ~512 tokens)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else worth knowing, such as power mode, thermals, offload settings, output quality, or comparisons with other setups.
